@@ -1,38 +1,21 @@
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
-import ProgressiveImage from "@/src/components/ui/ProgressiveImage";
+import HeroIllustration from "@/src/components/sections/HeroIllustration";
 import Reveal from "@/src/components/ui/Reveal";
 import { experience, profile, stats, type Stat } from "@/src/data/profile";
-import { useLocalTime } from "@/src/hooks/useLocalTime";
 import { EASE_OUT_EXPO } from "@/src/lib/motion";
 import { cn } from "@/src/lib/utils";
 
 const strong = "font-medium text-fg";
 
 export default function About({ className }: { className?: string }) {
-  const time = useLocalTime(profile.timeZone);
-
   return (
     <div className={cn("grid items-start gap-12 lg:grid-cols-12 lg:gap-14", className)}>
       <Reveal className="lg:sticky lg:top-28 lg:col-span-4">
-        <figure className="group relative overflow-hidden rounded-[28px] border border-line bg-surface-strong">
-          <ProgressiveImage
-            {...profile.portrait}
-            alt={`Portrait de ${profile.name}`}
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 90vw"
-            className="aspect-[4/5] w-full grayscale-[35%] transition-[transform,filter] duration-[1.4s] ease-out-expo group-hover:scale-[1.03] group-hover:grayscale-0"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent" />
-          <span className="absolute left-4 top-4 rounded-full bg-black/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 backdrop-blur">
-            Kolwezi · {time}
-          </span>
-          <figcaption className="absolute bottom-4 left-5 right-5 text-white">
-            <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
-              {profile.alias}
-            </span>
-            <span className="block text-xl font-semibold tracking-tight">{profile.name}</span>
-          </figcaption>
-        </figure>
+        {/* La même illustration que sur l'accueil : le personnage en croquis puis en couleur */}
+        <div className="h-[min(62svh,480px)] sm:h-[min(64svh,560px)] lg:h-[min(70svh,600px)]">
+          <HeroIllustration className="h-full" />
+        </div>
       </Reveal>
 
       <div className="lg:col-span-7 lg:col-start-6">
