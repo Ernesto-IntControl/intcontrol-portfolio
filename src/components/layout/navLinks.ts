@@ -4,5 +4,6 @@ export const navLinks = [
   { name: "À propos", to: "/a-propos" },
   { name: "Projets", to: "/projets" },
   { name: "Expertise", to: "/expertise" },
+  { name: "CV", to: "/cv" },
   { name: "Contact", to: "/contact" },
 ];
