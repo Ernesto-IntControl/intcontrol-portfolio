@@ -1,8 +1,9 @@
 import { Download } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import PageTransition from "@/src/components/layout/PageTransition";
 import ContactCTA from "@/src/components/sections/ContactCTA";
 import Seo from "@/src/components/Seo";
+import ExternalLink from "@/src/components/ui/ExternalLink";
 import Reveal from "@/src/components/ui/Reveal";
 import SectionHeading from "@/src/components/ui/SectionHeading";
 import {
@@ -27,6 +28,21 @@ const STORAGE_KEY = "cv-lang";
 type L = Record<Lang, string>;
 
 const tr = (v: string | L, lang: Lang) => (typeof v === "string" ? v : v[lang]);
+
+/** Chaque mention de l'entreprise (« JOSAR Technology & Industry » ou « JOSAR ») renvoie vers son site. */
+function withCompanyLink(text: string): ReactNode {
+  const parts = text.split(/(JOSAR(?: Technology & Industry)?)/);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) =>
+    i % 2 ? (
+      <ExternalLink key={i} href={profile.companyUrl} className="text-fg">
+        {part}
+      </ExternalLink>
+    ) : (
+      part
+    ),
+  );
+}
 
 /** Langue initiale : le choix mémorisé, sinon celle du navigateur (français par défaut). */
 function initialLang(): Lang {
@@ -113,7 +129,7 @@ export default function CvPage() {
 
             <section>
               <Heading>{ui.profile[lang]}</Heading>
-              <p className="mt-5 text-lg leading-relaxed text-muted">{summary[lang]}</p>
+              <p className="mt-5 text-lg leading-relaxed text-muted">{withCompanyLink(summary[lang])}</p>
             </section>
 
             <section>
@@ -124,12 +140,12 @@ export default function CvPage() {
                     <Reveal y={12} className="grid gap-2 py-6 sm:grid-cols-[1fr_auto] sm:gap-8">
                       <div>
                         <h3 className="text-lg font-semibold tracking-tight">{tr(job.role, lang)}</h3>
-                        <p className="mt-1 text-sm italic text-muted">{tr(job.org, lang)}</p>
+                        <p className="mt-1 text-sm italic text-muted">{withCompanyLink(tr(job.org, lang))}</p>
                         <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
                           {job.points.map((p) => (
                             <li key={p.en} className="flex gap-3">
                               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
-                              <span>{p[lang]}</span>
+                              <span>{withCompanyLink(p[lang])}</span>
                             </li>
                           ))}
                         </ul>
