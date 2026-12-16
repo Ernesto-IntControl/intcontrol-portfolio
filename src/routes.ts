@@ -6,6 +6,7 @@ export const pageLoaders = {
   "/projets": () => import("./pages/ProjectsPage"),
   "/expertise": () => import("./pages/ExpertisePage"),
   "/a-propos": () => import("./pages/AboutPage"),
+  "/cv": () => import("./pages/CvPage"),
   "/contact": () => import("./pages/ContactPage"),
 } as const;
 

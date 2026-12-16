@@ -15,6 +15,7 @@ import { pageLoaders, setupRoutePrefetch } from "./routes";
 const ProjectsPage = lazy(pageLoaders["/projets"]);
 const ExpertisePage = lazy(pageLoaders["/expertise"]);
 const AboutPage = lazy(pageLoaders["/a-propos"]);
+const CvPage = lazy(pageLoaders["/cv"]);
 const ContactPage = lazy(pageLoaders["/contact"]);
 
 /** Réserve la hauteur de la page pendant le téléchargement de son code. */
@@ -37,6 +38,7 @@ function AnimatedRoutes() {
         <Route path="/projets/:slug?" element={<Page><ProjectsPage /></Page>} />
         <Route path="/expertise" element={<Page><ExpertisePage /></Page>} />
         <Route path="/a-propos" element={<Page><AboutPage /></Page>} />
+        <Route path="/cv" element={<Page><CvPage /></Page>} />
         <Route path="/contact" element={<Page><ContactPage /></Page>} />
         {/* Ancienne page Services, devenue Expertise */}
         <Route path="/services" element={<Navigate to="/expertise" replace />} />

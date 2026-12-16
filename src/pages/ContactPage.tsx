@@ -15,7 +15,7 @@ export default function ContactPage() {
       <section className="container-x pb-8 pt-36 sm:pt-44">
         <SectionHeading
           as="h1"
-          index="04"
+          index="05"
           label="Contact"
           title={[{ text: "Parlons de " }, { text: "votre projet.", className: "serif-accent text-accent" }]}
           intro="Décrivez-moi votre besoin en quelques lignes : le problème à résoudre, pour qui, et pour quand. Je vous réponds rapidement."

@@ -19,7 +19,7 @@ Un site sobre de plusieurs pages, centré sur les projets, avec une signature qu
 - Repères de section qui se « décodent », filets qui se tracent, chiffres qui défilent, emblème qui se dessine dans la navigation, transitions entre pages.
 - Thème **sombre / clair** avec transition circulaire (View Transitions API), choix mémorisé.
 
-Pages : accueil, à propos, projets (et leurs études de cas), expertise (`/services` y redirige), contact (EmailJS), 404.
+Pages : accueil, à propos, projets (et leurs études de cas), expertise (`/services` y redirige), **CV** (français / anglais, PDF à télécharger dans `public/cv/`, contenu dans `src/data/cv.ts`), contact (EmailJS), 404. La même illustration illustrée sert à l'accueil et à la page À propos.
 
 ## Contenu
 
@@ -69,4 +69,4 @@ VITE_EMAILJS_PUBLIC_KEY=...
 
 Le code source est publié sous [licence MIT](LICENSE) : © 2026 Ernest Katumbi (INTCONTROL).
 
-Les contenus visuels ne sont pas couverts par cette licence : illustrations (hero et page À propos), image de partage et captures des projets (Madebocar, Josma, Ngo Chat, IntSchool, Simara, INT Global Services) restent la propriété de leurs auteurs et éditeurs respectifs.
+Les contenus visuels ne sont pas couverts par cette licence : illustrations du hero, image de partage et captures des projets (Madebocar, Josma, Ngo Chat, IntSchool, Simara, INT Global Services) restent la propriété de leurs auteurs et éditeurs respectifs.
