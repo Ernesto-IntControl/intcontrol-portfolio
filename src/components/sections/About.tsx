@@ -14,7 +14,7 @@ export default function About({ className }: { className?: string }) {
     <div className={cn("grid items-start gap-12 lg:grid-cols-12 lg:gap-14", className)}>
       <Reveal className="lg:sticky lg:top-28 lg:col-span-4">
         {/* La même illustration que sur l'accueil : le personnage en croquis puis en couleur */}
-        <div className="h-[min(62svh,480px)] sm:h-[min(64svh,560px)] lg:h-[min(70svh,600px)]">
+        <div className="overflow-x-clip lg:overflow-x-visible h-[min(62svh,480px)] sm:h-[min(64svh,560px)] lg:h-[min(70svh,600px)]">
           <HeroIllustration className="h-full" />
         </div>
       </Reveal>

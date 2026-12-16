@@ -13,7 +13,7 @@ export const profile = {
   name: "Ernest Katumbi",
   alias: "INTCONTROL",
   role: "Lead Software Engineer",
-  company: "Josart Technology",
+  company: "JOSAR Technology & Industry",
   companyUrl: "https://groupjosar.com/",
   headline: "Développeur fullstack & Lead Software Engineer",
   location: "Kolwezi, Lualaba, RDC",
@@ -66,7 +66,7 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: 2, prefix: "+", suffix: " ans", label: "d'expérience" },
+  { value: 3, prefix: "+", suffix: " ans", label: "d'expérience" },
   { value: 15, prefix: "+", label: "projets livrés" },
   { value: 10, prefix: "+", label: "clients satisfaits" },
 ];
@@ -82,7 +82,7 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    company: "Josart Technology",
+    company: "JOSAR Technology & Industry",
     url: "https://groupjosar.com/",
     role: "Lead Software Engineer",
     period: "Actuellement",

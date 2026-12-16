@@ -123,7 +123,7 @@ export const projects: Project[] = [
     title: "Josma",
     fullName: "Josar Management",
     category: "Gestion commerciale",
-    company: "Josart Technology",
+    company: "JOSAR Technology & Industry",
     companyUrl: "https://groupjosar.com/",
     tagline: "La gestion d'un commerce au même endroit : caisse, ventes, stock et dépenses, même hors ligne.",
     problem: "Tenir la caisse, le stock et les dépenses d'un commerce sans cahier ni tableur, en francs comme en dollars.",
